@@ -766,12 +766,13 @@ window.addEventListener('popstate', function(e) {
 });
 
 // Show the section matching the URL on first load, so deep links and refreshes work.
-(function () {
+// Runs after the whole page is parsed: the legal sections sit below this script.
+document.addEventListener('DOMContentLoaded', function () {
   var id = pageForPath(window.location.pathname);
   // Keep the query string: ?utm_source=... must survive for campaign attribution.
   window.history.replaceState({ page: id }, '', pathForPage(id) + window.location.search + window.location.hash);
   if (id === 'home') { triggerAnimations('home'); } else { renderPage(id); }
-})();
+});
 </script>
 
 
